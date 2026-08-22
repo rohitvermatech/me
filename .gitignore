@@ -1,0 +1,54 @@
+# ---- Local tooling / editor ----
+.claude/
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- OS artifacts ----
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# ---- Secrets / credentials (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials.json
+secrets.json
+config.local.*
+
+# ---- Dependencies / build ----
+node_modules/
+dist/
+build/
+.cache/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---- Temp / scratch ----
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+*.swp
+*~
+
+# ---- Generated PDFs (regenerate from HTML when needed) ----
+*.pdf
+
+# ---- Work documents (keep client/employer material out of git) ----
+*.docx
+*.xlsx
+*.pptx

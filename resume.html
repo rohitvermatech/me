@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Verma - Resume</title>
+<meta name="description" content="Rohit Verma - Full Stack Developer, AI Solutions Architect & Automation Engineer. Resume.">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+    :root {
+        --ink: #1a1a1a;
+        --ink-soft: #333333;
+        --muted: #6a6a6a;
+        --line: #d5d5d5;
+        --accent: #0b5d3a;
+        --accent-soft: #eaf3ee;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        background: #e9e9e9;
+    }
+
+    body {
+        font-family: 'Calibri', 'Segoe UI', Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        line-height: 1.26;
+        font-size: 9.6pt;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 10mm auto;
+        background: #ffffff;
+        padding: 8mm 13mm 3mm;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 30px rgba(0, 0, 0, .12);
+        overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2.5px solid var(--ink);
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+    }
+
+    .name {
+        font-size: 21pt;
+        font-weight: 700;
+        letter-spacing: .4px;
+        line-height: 1;
+    }
+
+    .title-line {
+        font-size: 10pt;
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 3px;
+    }
+
+    .contact-block {
+        text-align: right;
+        font-size: 8.5pt;
+        color: var(--ink-soft);
+        line-height: 1.5;
+    }
+
+    .contact-block a {
+        color: var(--ink-soft);
+        text-decoration: none;
+    }
+
+    .sep {
+        color: var(--line);
+        margin: 0 4px;
+    }
+
+    /* ---------- Summary ---------- */
+    .summary {
+        font-size: 8.8pt;
+        color: var(--ink-soft);
+        margin-bottom: 7px;
+        line-height: 1.4;
+        text-align: justify;
+    }
+
+    /* ---------- Sections ---------- */
+    h2.section {
+        font-size: 9.8pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .9px;
+        color: var(--accent);
+        border-bottom: 1.2px solid var(--ink);
+        padding-bottom: 2px;
+        margin: 0 0 6px;
+    }
+
+    section + section {
+        margin-top: 7px;
+    }
+
+    /* ---------- Layout ---------- */
+    .layout {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 0 16px;
+    }
+
+    .col-main,
+    .col-side {
+        min-width: 0;
+    }
+
+    .col-side {
+        border-left: 1px solid var(--line);
+        padding-left: 16px;
+    }
+
+    /* ---------- Experience ---------- */
+    .job {
+        margin-bottom: 6px;
+    }
+
+    .job:last-child {
+        margin-bottom: 0;
+    }
+
+    .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+    }
+
+    .job-title {
+        font-weight: 700;
+        font-size: 9.9pt;
+    }
+
+    .job-dates {
+        font-size: 8.4pt;
+        color: var(--muted);
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    .job-company {
+        font-size: 9pt;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    .job-company .loc {
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    ul.bullets {
+        list-style: none;
+    }
+
+    ul.bullets li {
+        position: relative;
+        padding-left: 10px;
+        font-size: 8.6pt;
+        color: var(--ink-soft);
+        margin-bottom: 2px;
+        line-height: 1.3;
+        text-align: justify;
+    }
+
+    ul.bullets li::before {
+        content: '\25AA';
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-size: 7pt;
+        top: 1px;
+    }
+
+    ul.bullets li b {
+        color: var(--ink);
+        font-weight: 700;
+    }
+
+    /* ---------- Projects ---------- */
+    .proj {
+        margin-bottom: 5px;
+    }
+
+    .proj:last-child {
+        margin-bottom: 0;
+    }
+
+    .proj-title {
+        font-size: 9.2pt;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .tag {
+        display: inline-block;
+        font-size: 7pt;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 2px;
+        padding: 0 5px;
+        margin-left: 4px;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+        vertical-align: 1px;
+    }
+
+    .proj-desc {
+        font-size: 8.6pt;
+        color: var(--ink-soft);
+        margin: 1px 0 2px;
+        line-height: 1.35;
+    }
+
+    .proj-stack {
+        font-size: 7.9pt;
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    /* ---------- Skills ---------- */
+    .skill-group {
+        margin-bottom: 4px;
+    }
+
+    .skill-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .skill-cat {
+        font-size: 8.5pt;
+        font-weight: 700;
+        margin-bottom: 1px;
+    }
+
+    .skill-list {
+        font-size: 8.4pt;
+        color: var(--ink-soft);
+        line-height: 1.45;
+    }
+
+    /* ---------- Education ---------- */
+    .edu-item {
+        margin-bottom: 3px;
+    }
+
+    .edu-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .edu-degree {
+        font-size: 8.9pt;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .edu-school {
+        font-size: 8.4pt;
+        color: var(--ink-soft);
+    }
+
+    .edu-meta {
+        font-size: 8.1pt;
+        color: var(--muted);
+    }
+
+    /* ---------- Print ---------- */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    @media print {
+        html,
+        body {
+            background: #fff;
+        }
+
+        .page {
+            margin: 0;
+            box-shadow: none;
+            width: 210mm;
+            height: 297mm;
+        }
+
+        .print-bar {
+            display: none !important;
+        }
+    }
+
+    /* ---------- Screen helper ---------- */
+    .print-bar {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 10;
+    }
+
+    .print-bar button {
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 18px;
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+    }
+
+    .print-bar button:hover {
+        background: var(--accent);
+    }
+
+    @media screen and (max-width:900px) {
+        .page {
+            width: 100%;
+            height: auto;
+            padding: 6mm;
+        }
+
+        .layout {
+            grid-template-columns: 1fr;
+        }
+
+        .col-side {
+            border-left: none;
+            padding-left: 0;
+            border-top: 1px solid var(--line);
+            padding-top: 10px;
+            margin-top: 8px;
+        }
+
+        header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .contact-block {
+            text-align: left;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="print-bar">
+    <button onclick="window.print()">Download / Print PDF</button>
+</div>
+
+<div class="page">
+
+    <header>
+        <div>
+            <div class="name">ROHIT VERMA</div>
+            <div class="title-line">AI Solutions Architect &nbsp;|&nbsp; Intelligent Automation &amp; RPA &nbsp;|&nbsp; Full Stack Engineering</div>
+        </div>
+        <div class="contact-block">
+            <div><a href="mailto:rohitverma.tech@gmail.com">rohitverma.tech@gmail.com</a><span class="sep">|</span>+91 79773 40412</div>
+            <div>Mumbai, India<span class="sep">|</span>Open to Relocation &amp; Remote</div>
+            <div><a href="https://www.linkedin.com/in/rohitvermatech/">linkedin.com/in/rohitvermatech</a><span class="sep">|</span><a href="https://github.com/rohitvermatech">github.com/rohitvermatech</a></div>
+        </div>
+    </header>
+
+    <p class="summary">
+        Automation and AI solutions architect with 7+ years delivering intelligent automation across enterprise finance and business processes, spanning RPA, ERP and API integration, and agentic AI. Recently architected a NetSuite Procure to Pay automation processing <b>316 invoices per month</b> and saving <b>31.5 hours monthly</b>, choosing a custom OAuth 2.0 API integration over UI based RPA as a deliberate architectural decision. Combines enterprise solution design with hands on full stack engineering, having independently built and deployed three production AI powered SaaS platforms end to end. Moves quickly into unfamiliar stacks and business domains through hands on technical research.
+    </p>
+
+    <div class="layout">
+
+        <!-- ============ MAIN ============ -->
+        <div class="col-main">
+
+            <section>
+                <h2 class="section">Professional Experience</h2>
+
+                <div class="job">
+                    <div class="job-head">
+                        <span class="job-title">Finance Transformation Analyst</span>
+                        <span class="job-dates">May 2025 &ndash; Present</span>
+                    </div>
+                    <div class="job-company">YouGov <span class="loc">| Mumbai, India (Hybrid)</span></div>
+                    <ul class="bullets">
+                        <li><b>P2P Invoice Automation:</b> Architected an end to end Procure to Pay automation processing <b>316 invoices/month</b>, saving <b>31.5 hours monthly</b> (0.16 FTE), with 9 validation checks per invoice. Chose a custom <b>OAuth 2.0 API connector</b> over UI based RPA, trading browser fragility for a stable integration.</li>
+                        <li>Engineered the NetSuite connector from scratch (SuiteCloud REST, OAuth 2.0, least privilege service role, 8 API operations) and integrated <b>AI Builder</b> across 16 vendors to extract invoice data from PDFs, with a Forms loop resolving missing POs.</li>
+                        <li><b>GL Matching Automation (RPA):</b> Replaced manual subsidiary by subsidiary General Ledger reconciliation in NetSuite, clearing a backlog that was a hard prerequisite for the company's <b>SAP ERP migration</b>.</li>
+                        <li>Delivered it as a self service workflow: finance users email their file, the bot validates it, matches in NetSuite and emails back the output. Combined <b>Excel VBA</b> with <b>Power Automate Desktop</b> UI automation, with error handling that skips a failed record and recovers it next run rather than aborting the batch.</li>
+                        <li><b>MuleSoft / Workday:</b> Implemented <b>X.509 certificate authentication</b> for the Workday Connector (PKCS12 keystore, Secure Properties), delivered tested cost center inactivate/reactivate functionality, and supported a Salesforce to NetSuite POC.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-head">
+                        <span class="job-title">Associate Consultant</span>
+                        <span class="job-dates">Jun 2022 &ndash; May 2025</span>
+                    </div>
+                    <div class="job-company">CLA Global Indus Value Consulting (formerly Mazars India LLP) <span class="loc">| Mumbai, India</span></div>
+                    <ul class="bullets">
+                        <li><b>Vendor grievance bot for Hindustan Zinc (Vedanta Group):</b> Integrated with <b>SAP MM</b> for live PO, invoice and payment status. Routed vendor queries to the responsible process owner, tracked escalations against service metrics and generated reports on query volume and resolution time.</li>
+                        <li>Proposed a <b>SAP to Teams</b> bot as an alternative to the custom mobile app the same client requested, since users already worked in Teams daily. Prototyped it, then built and deployed the approved solution.</li>
+                        <li>Delivered a companion <b>Android</b> app and multiple chatbot web interfaces connected to SAP, <b>5+ chatbot interfaces</b> across enterprise clients over the engagement.</li>
+                        <li>Joined an in flight enterprise chatbot programme for <b>ICICI Prudential</b> mid delivery (IBM Watson, Python), run alongside concurrent client engagements.</li>
+                        <li>Delivered <b>SAP API</b> connectivity POCs, and handled deployment for each chatbot.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-head">
+                        <span class="job-title">Freelance Software Engineer</span>
+                        <span class="job-dates">Sep 2021 &ndash; May 2022</span>
+                    </div>
+                    <div class="job-company">Independent <span class="loc">| Remote</span></div>
+                    <ul class="bullets">
+                        <li>Extended the ChimpzLab chatbot framework into deployments for multiple vendors across <b>WhatsApp, Messenger and Telegram</b>, adding the <b>WATI API</b> on top of <b>Google Dialogflow</b>, with PyTorch and NLTK on Node.js.</li>
+                        <li>Built a <b>Power Automate Desktop</b> bot sending personalized <b>LinkedIn</b> connection requests to CTO and CFO prospects for a digital marketing agency, automating top of funnel business development.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-head">
+                        <span class="job-title">Full Stack Engineer</span>
+                        <span class="job-dates">Jul 2019 &ndash; Aug 2021</span>
+                    </div>
+                    <div class="job-company">ChimpzLab <span class="loc">| Mumbai, India</span></div>
+                    <ul class="bullets">
+                        <li>Built a reusable multi platform <b>chatbot framework</b> in Node.js serving <b>WhatsApp, Messenger and Telegram</b> from one codebase, using <b>Google Dialogflow</b>, with lead capture emailing sales when a user shared contact details.</li>
+                        <li>Built a live Twitter Wall monitoring app for <b>NASSCOM</b> (Node.js, Twitter API) and a public COVID-19 tracking API.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-head">
+                        <span class="job-title">Backend Developer &rarr; Chatbot Developer (Internships)</span>
+                        <span class="job-dates">Nov 2017 &ndash; Jun 2019</span>
+                    </div>
+                    <div class="job-company">ChimpzLab &amp; Index Solutions <span class="loc">| Mumbai, India</span></div>
+                    <ul class="bullets">
+                        <li>Built Facebook Messenger chatbots using Python, PHP and <b>Wit.ai</b> NLP, plus MySQL backed email automation systems.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ============ SIDE ============ -->
+        <div class="col-side">
+
+            <section>
+                <h2 class="section">Key Projects</h2>
+                <div class="proj-desc" style="margin-bottom:5px;">Recent freelance work, each built solo from design to deployment with Claude Code, self hosted on Hostinger KVM VPS.</div>
+
+                <div class="proj">
+                    <div class="proj-title">Ads Analytics, AI Campaign Intelligence<span class="tag">Freelance</span></div>
+                    <div class="proj-desc">Daily pipeline pulling Google and Meta Ads data into one hierarchy, analyzed by Claude for health scores, issue detection and AI rewritten ad copy, with CSV and PDF export.</div>
+                    <div class="proj-stack">Next.js &middot; Supabase &middot; Claude API &middot; PM2</div>
+                </div>
+
+                <div class="proj">
+                    <div class="proj-title">SEO Report Portal<span class="tag">Freelance</span></div>
+                    <div class="proj-desc">Parses SE Ranking exports and Excel workbooks into dashboards and branded PDF reports, with a Claude powered assistant carrying full report context.</div>
+                    <div class="proj-stack">FastAPI &middot; React &middot; pandas &middot; ReportLab</div>
+                </div>
+
+                <div class="proj">
+                    <div class="proj-title">Social Media Report Portal<span class="tag">Freelance</span></div>
+                    <div class="proj-desc">Multi tenant analytics SaaS normalizing raw platform exports into a unified schema, with an AI chatbot answering from live report data.</div>
+                    <div class="proj-stack">FastAPI &middot; React &middot; SQLAlchemy &middot; CI/CD</div>
+                </div>
+
+                <div class="proj">
+                    <div class="proj-title">n8n Content Automation<span class="tag">Freelance</span></div>
+                    <div class="proj-desc">Agentic workflow: document in, AI summary and drafted blog content out, delivered by email.</div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section">Core Skills</h2>
+
+                <div class="skill-group">
+                    <div class="skill-cat">Solution Design &amp; Architecture</div>
+                    <div class="skill-list">System &amp; integration architecture, requirement analysis, technical research, API design, end to end ownership</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-cat">AI &amp; Agentic Engineering</div>
+                    <div class="skill-list">n8n, Claude / OpenAI / Gemini APIs, agentic workflows, RAG, LangChain, prompt engineering, AI Builder, Google Dialogflow, IBM Watson, NLP</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-cat">RPA &amp; Enterprise Automation</div>
+                    <div class="skill-list">Power Automate, Power Automate Desktop, custom connectors, OAuth 2.0, NetSuite API, MuleSoft, Anypoint Studio, Workday SOAP API, Salesforce, SAP MM, X.509 auth, Excel VBA</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-cat">Full Stack Development</div>
+                    <div class="skill-list">Python, TypeScript, Node.js, FastAPI, React, Next.js, PostgreSQL, REST APIs</div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-cat">Platforms &amp; DevOps</div>
+                    <div class="skill-list">AWS EC2, Docker, CI/CD, Linux / Ubuntu, Nginx, Hostinger KVM VPS, Google Cloud Console, SAP, NetSuite, WhatsApp &amp; Telegram APIs</div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section">Education</h2>
+
+                <div class="edu-item">
+                    <div class="edu-degree">MCA, Computer Applications</div>
+                    <div class="edu-school">Tilak Maharashtra Vidyapeeth</div>
+                    <div class="edu-meta">CGPA 8.11, Grade O &middot; 2020</div>
+                </div>
+
+                <div class="edu-item">
+                    <div class="edu-degree">BCA, Computer Applications</div>
+                    <div class="edu-school">Tilak Maharashtra Vidyapeeth</div>
+                    <div class="edu-meta">CGPA 6.45, Grade A &middot; 2018</div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

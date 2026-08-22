@@ -5,24 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ─── Loader ─────────────────────────────────────────────
-    const loader = document.getElementById('loader');
-    const loaderLines = loader.querySelectorAll('.loader-line');
-
-    // Prevent scroll during load
-    document.body.style.overflow = 'hidden';
-
-    loaderLines.forEach((line) => {
-        const delay = parseInt(line.dataset.delay, 10);
-        setTimeout(() => line.classList.add('visible'), delay);
-    });
-
-    setTimeout(() => {
-        loader.classList.add('loaded');
-        document.body.style.overflow = '';
-    }, 2200);
-
-
     // ─── Custom Cursor ──────────────────────────────────────
     const dot = document.querySelector('.cursor-dot');
     const outline = document.querySelector('.cursor-outline');
@@ -49,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Hover state
         const hoverTargets = document.querySelectorAll(
-            'a, button, .service-card, .stack-tag, .audience-card, .stat-card, .process-step'
+            'a, button, .project-card, .stack-tag, .timeline-content, .stat-card'
         );
         hoverTargets.forEach(el => {
             el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
@@ -113,12 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     class Particle {
         constructor() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 0.5;
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-            this.opacity = Math.random() * 0.5 + 0.1;
+            this.x = Math.round((Math.random() * canvas.width) / 4) * 4;
+            this.y = Math.round((Math.random() * canvas.height) / 4) * 4;
+            this.size = Math.random() > 0.85 ? 4 : 2;
+            this.speedX = (Math.random() - 0.5) * 0.4;
+            this.speedY = (Math.random() - 0.5) * 0.4;
+            this.opacity = Math.random() * 0.5 + 0.15;
+            this.amber = Math.random() > 0.8;
         }
 
         update() {
@@ -140,10 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
-            ctx.fill();
+            const color = this.amber ? `rgba(255, 176, 0, ${this.opacity})` : `rgba(57, 255, 20, ${this.opacity})`;
+            ctx.fillStyle = color;
+            ctx.fillRect(Math.round(this.x), Math.round(this.y), this.size, this.size);
         }
     }
 
@@ -166,8 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(0, 240, 255, ${0.08 * (1 - dist / 150)})`;
-                    ctx.lineWidth = 0.5;
+                    ctx.strokeStyle = `rgba(57, 255, 20, ${0.1 * (1 - dist / 150)})`;
+                    ctx.lineWidth = 1;
                     ctx.stroke();
                 }
             }
@@ -200,14 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ─── Typing Effect ──────────────────────────────────────
     const typedElement = document.getElementById('typed');
     const roles = [
-        'Solutions Architect',
-        'AI Automation Builder',
+        'Finance Transformation Analyst @ YouGov',
+        'RPA & Intelligent Automation Engineer',
+        'Agentic AI & LLM Integration',
         'Full Stack Developer',
-        'API Integration Engineer',
-        'Agentic AI Builder',
-        'Workflow Architect',
-        'Technical Consultant',
-        'System Designer'
+        'Solution Designer'
     ];
     let roleIndex = 0;
     let charIndex = 0;
@@ -239,8 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeEffect, speed);
     }
 
-    // Start typing after loader finishes
-    setTimeout(typeEffect, 2500);
+    setTimeout(typeEffect, 700);
 
 
     // ─── Scroll Reveal (IntersectionObserver) ───────────────
