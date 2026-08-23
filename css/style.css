@@ -296,6 +296,8 @@ img {
     justify-content: center;
     position: relative;
     overflow: hidden;
+    padding-top: 90px;
+    padding-bottom: 40px;
 }
 
 #particles {
@@ -1161,12 +1163,23 @@ img {
         font-size: 0.72em;
     }
 
+    .hero {
+        padding-top: 78px;
+        padding-bottom: 32px;
+    }
+
+    .hero-greeting {
+        font-size: 1.05rem;
+        margin-bottom: 14px;
+    }
+
     .hero-description {
         font-size: 1.05rem;
     }
 
     .hero-roles {
         font-size: 1.1rem;
+        margin-bottom: 20px;
     }
 
     .section-title {
