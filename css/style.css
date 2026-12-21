@@ -1,36 +1,39 @@
 /* ============================================================
-   ROHIT VERMA — Portfolio Stylesheet
+   ROHIT VERMA: Portfolio Stylesheet
    Dark, bold, gradient-driven. Glows, glass, generous motion.
    ============================================================ */
 
-/* === Custom Properties === */
+/* === Custom Properties ===
+   Palette matched to aibuddha.in's design tokens:
+   base #0e1123, primary #444cf7, secondary #8a5dff,
+   heading #f6f6f9, body #acacd0, font Albert Sans. */
 :root {
-    --bg-primary: #05060a;
-    --bg-secondary: #090b12;
-    --bg-card: rgba(255, 255, 255, 0.035);
-    --bg-card-hover: rgba(255, 255, 255, 0.06);
-    --text-primary: #f5f6fa;
-    --text-secondary: #a6acc2;
-    --text-muted: #686f88;
-    --accent: #7c5cff;
-    --accent-2: #00d4ff;
-    --accent-3: #ff5fae;
-    --accent-dim: #5a3fd6;
-    --accent-amber: #ffb84d;
-    --accent-glow: rgba(124, 92, 255, 0.35);
-    --gradient-brand: linear-gradient(120deg, #7c5cff 0%, #00d4ff 55%, #ff5fae 100%);
-    --gradient-text: linear-gradient(120deg, #ffffff 0%, #c9c2ff 45%, #8fe8ff 100%);
-    --border: rgba(255, 255, 255, 0.1);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --bg-primary: #0e1123;
+    --bg-secondary: #0a0c1c;
+    --bg-card: rgba(103, 85, 251, 0.05);
+    --bg-card-hover: rgba(103, 85, 251, 0.09);
+    --text-primary: #f6f6f9;
+    --text-secondary: #acacd0;
+    --text-muted: #6f7399;
+    --accent: #444cf7;
+    --accent-2: #8a5dff;
+    --accent-3: #7bdcb5;
+    --accent-dim: #3038c4;
+    --accent-amber: #fcb900;
+    --accent-glow: rgba(68, 76, 247, 0.35);
+    --gradient-brand: linear-gradient(135deg, #8a5dff, #444cf7);
+    --gradient-text: radial-gradient(250% 250% at 50% 25%, #f6f6f9 0%, #8a5dff 100%);
+    --border: rgba(43, 42, 93, 0.6);
+    --border-strong: rgba(138, 93, 255, 0.4);
+    --font-heading: 'Albert Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Albert Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
     --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     --radius: 20px;
     --radius-lg: 28px;
     --shadow-sm: 0 2px 16px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
-    --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 60px rgba(124, 92, 255, 0.25);
+    --shadow-glow: 0 0 0 1px rgba(138, 93, 255, 0.15), 0 20px 60px rgba(68, 76, 247, 0.25);
 }
 
 /* === Reset & Base === */
@@ -530,21 +533,30 @@ img {
 }
 
 .marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-heading);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--text-secondary);
-    padding: 10px 22px;
+    padding: 12px 22px 12px 14px;
     border-radius: 980px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-card);
     white-space: nowrap;
     transition: var(--transition);
 }
 
+.marquee-track span i {
+    color: var(--accent-2);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
 .marquee-track span:hover {
     color: var(--text-primary);
-    border-color: var(--accent);
+    border-color: var(--accent-2);
     background: var(--accent-glow);
 }
 

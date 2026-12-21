@@ -76,7 +76,7 @@ Recent freelance work, each taken solo from solution design through build, testi
 
 
 ### Ads Intelligence Platform | Freelance
-- Daily pipeline merging three-level campaign hierarchies (campaign/ad set/ad) from the **Google Ads** and **Meta Marketing APIs** into Supabase, with **Claude** grading every campaign, ad set and ad via structured JSON — health scores, tagged issues, pacing notes and AI-rewritten copy for weak ads. **Next.js**, **TypeScript**, **Node.js**, **Supabase**, **PM2**.
+- Daily pipeline merging three-level campaign hierarchies (campaign/ad set/ad) from the **Google Ads** and **Meta Marketing APIs** into Supabase, with **Claude** grading every campaign, ad set and ad via structured JSON: health scores, tagged issues, pacing notes and AI-rewritten copy for weak ads. **Next.js**, **TypeScript**, **Node.js**, **Supabase**, **PM2**.
 
 ### Real Estate CRM | Freelance
 - Property and client register on **Supabase** with database-level **Row Level Security**: agents see all properties but only their own clients, with PII masked unless owned or admin. Live dashboards, browser-side PDF/WhatsApp sharing, and admin team management via **Vercel** serverless functions. **React**, **Vite**, **PostgreSQL**.

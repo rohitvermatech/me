@@ -1,11 +1,26 @@
 /* ============================================================
-   ROHIT VERMA — Portfolio Interactions
+   ROHIT VERMA: Portfolio Interactions
    Typing · Tilt · Reveals · Counters
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
     const isDesktop = window.innerWidth > 768;
+
+    // ─── Tech Marquee ───────────────────────────────────────
+    const marqueeTrack = document.getElementById('marquee-track');
+    if (marqueeTrack) {
+        const techStack = [
+            'Claude API', 'OpenAI', 'Gemini', 'NetSuite', 'SAP', 'Workday',
+            'MuleSoft', 'Salesforce', 'Power Automate', 'n8n', 'Python',
+            'TypeScript', 'React', 'Next.js', 'FastAPI', 'Supabase',
+            'RAG Pipelines', 'Agentic AI'
+        ];
+        const pillsHTML = techStack.map(name =>
+            `<span><i class="fa-solid fa-circle-check"></i>${name}</span>`
+        ).join('');
+        marqueeTrack.innerHTML = pillsHTML + pillsHTML;
+    }
 
     // ─── Scroll Progress Bar ────────────────────────────────
     const scrollProgress = document.querySelector('.scroll-progress');
@@ -52,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const roles = [
         'Finance Transformation Analyst @ YouGov',
         'AI Integration & Automation Engineer',
-        'Systems Integration — NetSuite, SAP, Workday',
+        'Systems Integration: NetSuite, SAP, Workday',
         'Agentic AI & LLM Integration',
         'Full Stack Developer'
     ];
