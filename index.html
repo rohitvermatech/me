@@ -278,65 +278,75 @@
 			<h2 class="section-title reveal">AI-Powered Platforms<br><span class="accent">Built and Shipped Solo.</span></h2>
 			<p class="section-description reveal">My most recent freelance work. Every one of these I took end to end on my own: solution design, architecture, development, testing, deployment and maintenance, building with Claude Code and self-hosting on a Hostinger KVM VPS.</p>
 
-			<div class="projects-grid">
+			<div class="feature-rows">
 
-				<div class="project-card tilt-card reveal">
-					<div class="project-header">
-						<div class="project-icon"><i class="fa-solid fa-chart-line"></i></div>
-						<h3>Social Media Report Portal</h3>
-					</div>
-					<p class="project-tagline">Multi-tenant social media analytics platform for agencies and marketing teams.</p>
-					<p>Admins upload raw Facebook, LinkedIn, X, and Instagram exports; a background processor normalizes each platform's format into a unified schema. Clients get an isolated portal with interactive dashboards, PDF/Excel export, and an AI chatbot (switchable between Claude, OpenAI, and Gemini) that answers questions using the report's own data as context.</p>
+				<div class="feature-row reveal">
+					<div class="feature-row-text">
+						<div class="feature-row-label">Social Media Report Portal</div>
+						<h3>Multi-tenant analytics<br>for agencies.</h3>
+						<p>Admins upload raw Facebook, LinkedIn, X, and Instagram exports; a background processor normalizes each platform's format into a unified schema. Clients get an isolated portal with interactive dashboards, PDF/Excel export, and an AI chatbot (switchable between Claude, OpenAI, and Gemini) that answers questions using the report's own data as context.</p>
 						<div class="project-tags">
 							<span>FastAPI</span><span>React + TypeScript</span><span>SQLAlchemy</span><span>Chart.js</span><span>ReportLab</span><span>JWT Auth</span><span>Multi-provider AI</span><span>Nginx + systemd CI/CD</span>
 						</div>
-				</div>
-
-				<div class="project-card tilt-card reveal">
-					<div class="project-header">
-						<div class="project-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-						<h3>SEO Report Portal</h3>
 					</div>
-					<p class="project-tagline">Automated SEO performance reporting with AI-assisted client chat.</p>
-					<p>Parses SE Ranking HTML exports (BeautifulSoup) and custom Excel workbooks (pandas) into a normalized report schema, then generates interactive keyword-ranking dashboards, traffic trend charts, and a branded, multi-page PDF export via ReportLab with zero manual layout work. Includes a Claude-powered SEO chatbot with full report context and persistent per-report chat history.</p>
-					<div class="project-tags">
-						<span>FastAPI</span><span>React + Vite</span><span>BeautifulSoup</span><span>pandas</span><span>openpyxl</span><span>Claude API</span><span>JWT Auth</span>
+					<div class="feature-row-visual">
+						<i class="fa-solid fa-chart-line"></i>
 					</div>
 				</div>
 
-				<div class="project-card tilt-card reveal">
-					<div class="project-header">
-						<div class="project-icon"><i class="fa-solid fa-bullseye"></i></div>
-						<h3>Ads Intelligence Platform</h3>
+				<div class="feature-row reverse reveal">
+					<div class="feature-row-text">
+						<div class="feature-row-label">SEO Report Portal</div>
+						<h3>Automated SEO reporting,<br>AI-assisted chat.</h3>
+						<p>Parses SE Ranking HTML exports (BeautifulSoup) and custom Excel workbooks (pandas) into a normalized report schema, then generates interactive keyword-ranking dashboards, traffic trend charts, and a branded, multi-page PDF export via ReportLab with zero manual layout work. Includes a Claude-powered SEO chatbot with full report context and persistent per-report chat history.</p>
+						<div class="project-tags">
+							<span>FastAPI</span><span>React + Vite</span><span>BeautifulSoup</span><span>pandas</span><span>openpyxl</span><span>Claude API</span><span>JWT Auth</span>
+						</div>
 					</div>
-					<p class="project-tagline">Google Ads + Meta Ads, graded by Claude every morning.</p>
-					<p>A node-cron worker runs daily at 8 AM, pulling yesterday's data from the Google Ads API (GAQL, OAuth 2.0) and the Meta Marketing API (v21, system user token) and merging both into one unified campaign model, upserted into Supabase Postgres at three levels: campaign, ad set, and ad. Claude gets the full three-level tree as structured JSON, one call per campaign, and returns a health score, pacing, issues tagged Critical/Warning/Suggestion with a fix for each, targeting and fatigue notes per ad set, and a Winner/Loser/Test verdict per ad with rewritten copy for the losers. Metrics and AI feedback save in two separate steps, so a failed Claude call never costs the underlying data. Prompt, model, temperature and token limit are editable from the dashboard with no redeploy needed. The dashboard itself is a Next.js 14 app with an expandable three-level campaign table, report history, and CSV/branded PDF export. A full run takes 2 to 5 minutes, running under PM2 behind Nginx with SSL and Row Level Security on the database.</p>
-					<div class="project-tags">
-						<span>Next.js 14</span><span>TypeScript</span><span>Node.js</span><span>Supabase / Postgres</span><span>Claude API</span><span>Google Ads API</span><span>Meta Marketing API</span><span>Recharts</span><span>Puppeteer</span><span>PM2 + Nginx</span>
-					</div>
-				</div>
-
-				<div class="project-card tilt-card reveal">
-					<div class="project-header">
-						<div class="project-icon"><i class="fa-solid fa-building"></i></div>
-						<h3>Real Estate CRM</h3>
-					</div>
-					<p class="project-tagline">A property and client register with real row-level access rules behind it, not just a nice UI.</p>
-					<p>React and Vite on a Supabase backend: Postgres, Auth and Row Level Security, with versioned SQL migrations for tables, policies and storage buckets. Access rules live in the database: every agent sees all properties, but only the clients they added or were assigned, and mobile numbers and emails stay masked even on records they can see, unless they own the record or are an admin. A live dashboard shows stat tiles, drill-down donut charts by city, deal type and agent, and entries over time. Property photos are resized and compressed in the browser before upload; PDFs like brochures, floor plans and title documents up to 15 MB are supported, plus an optional Google Maps link. A property can be shared as an editable WhatsApp message or email, or as a one-page PDF generated in the browser. Admin team management runs through Vercel serverless functions using the service role key: add members, reset passwords, switch roles, remove logins. Save buttons lock mid-save so a double click can't create duplicates, and the app shows a clear message instead of crashing if the database isn't connected.</p>
-					<div class="project-tags">
-						<span>React</span><span>Vite</span><span>Supabase</span><span>PostgreSQL</span><span>Row Level Security</span><span>Vercel Functions</span>
+					<div class="feature-row-visual">
+						<i class="fa-solid fa-magnifying-glass-chart"></i>
 					</div>
 				</div>
 
-				<div class="project-card tilt-card reveal">
-					<div class="project-header">
-						<div class="project-icon"><i class="fa-solid fa-diagram-project"></i></div>
-						<h3>n8n Content Automation</h3>
+				<div class="feature-row reveal">
+					<div class="feature-row-text">
+						<div class="feature-row-label">Ads Intelligence Platform</div>
+						<h3>Google + Meta Ads,<br>graded by Claude.</h3>
+						<p>A node-cron worker runs daily at 8 AM, pulling yesterday's data from the Google Ads API (GAQL, OAuth 2.0) and the Meta Marketing API (v21, system user token) and merging both into one unified campaign model, upserted into Supabase Postgres at three levels: campaign, ad set, and ad. Claude gets the full three-level tree as structured JSON, one call per campaign, and returns a health score, pacing, tagged issues with a fix for each, and a Winner/Loser/Test verdict per ad with rewritten copy for the losers. A full run takes 2 to 5 minutes, running under PM2 behind Nginx with SSL and Row Level Security on the database.</p>
+						<div class="project-tags">
+							<span>Next.js 14</span><span>TypeScript</span><span>Node.js</span><span>Supabase / Postgres</span><span>Claude API</span><span>Google Ads API</span><span>Meta Marketing API</span><span>Recharts</span><span>Puppeteer</span><span>PM2 + Nginx</span>
+						</div>
 					</div>
-					<p class="project-tagline">Agentic workflow that turns source documents into drafted, delivered blog content.</p>
-					<p>An end-to-end n8n workflow that ingests a source document, runs it through an AI summarization and drafting step, and delivers the finished content by email without anyone touching it in between. Built alongside several other n8n automations handling recurring content and internal process tasks.</p>
-					<div class="project-tags">
-						<span>n8n</span><span>Agentic AI</span><span>LLM APIs</span><span>Email Automation</span><span>Webhooks</span>
+					<div class="feature-row-visual">
+						<i class="fa-solid fa-bullseye"></i>
+					</div>
+				</div>
+
+				<div class="feature-row reverse reveal">
+					<div class="feature-row-text">
+						<div class="feature-row-label">Real Estate CRM</div>
+						<h3>Row-level access rules,<br>not just a nice UI.</h3>
+						<p>React and Vite on a Supabase backend: Postgres, Auth and Row Level Security, with versioned SQL migrations for tables, policies and storage buckets. Every agent sees all properties, but only the clients they added or were assigned, and mobile numbers and emails stay masked unless they own the record or are an admin. A live dashboard shows stat tiles, drill-down donut charts, and entries over time. Properties share as an editable WhatsApp message, email, or a one-page PDF generated in the browser, and admin team management runs through Vercel serverless functions.</p>
+						<div class="project-tags">
+							<span>React</span><span>Vite</span><span>Supabase</span><span>PostgreSQL</span><span>Row Level Security</span><span>Vercel Functions</span>
+						</div>
+					</div>
+					<div class="feature-row-visual">
+						<i class="fa-solid fa-building"></i>
+					</div>
+				</div>
+
+				<div class="feature-row reveal">
+					<div class="feature-row-text">
+						<div class="feature-row-label">n8n Content Automation</div>
+						<h3>Document in, drafted<br>content delivered out.</h3>
+						<p>An end-to-end n8n workflow that ingests a source document, runs it through an AI summarization and drafting step, and delivers the finished content by email without anyone touching it in between. Built alongside several other n8n automations handling recurring content and internal process tasks.</p>
+						<div class="project-tags">
+							<span>n8n</span><span>Agentic AI</span><span>LLM APIs</span><span>Email Automation</span><span>Webhooks</span>
+						</div>
+					</div>
+					<div class="feature-row-visual">
+						<i class="fa-solid fa-diagram-project"></i>
 					</div>
 				</div>
 
