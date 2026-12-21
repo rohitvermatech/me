@@ -52,9 +52,10 @@ AI integration and automation engineer with **6+ years** of full-time experience
 - **Enterprise Chatbot Programme, ICICI Prudential.** Joined an in-flight **IBM Watson** and **Python** build mid-delivery, running it alongside concurrent client engagements.
 - Developed **SAP API** connectivity proof of concepts to validate feasibility ahead of rollout, and handled deployment for each chatbot delivered.
 
-### Freelance Software Engineer
-*Independent | September 2021 – May 2022 | Remote*
+### Freelance Developer
+*ChimpzLab | September 2021 – May 2022 | Remote*
 
+- Continued with ChimpzLab on a freelance basis after my full-time role ended there, building client projects the company sourced.
 - **Multi-Vendor Sales Chatbots.** Extended the ChimpzLab framework into vendor deployments across **WhatsApp**, **Messenger** and **Telegram**, adding the **WATI API** over **Google Dialogflow**, with **PyTorch** and **NLTK**.
 - **LinkedIn Outreach Automation.** Automated top-of-funnel business development for a digital marketing agency with a **Power Automate Desktop** bot sending personalized **LinkedIn** requests to CTO and CFO prospects.
 
