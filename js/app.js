@@ -183,10 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const typedElement = document.getElementById('typed');
     const roles = [
         'Finance Transformation Analyst @ YouGov',
-        'RPA & Intelligent Automation Engineer',
+        'AI Integration & Automation Engineer',
+        'Systems Integration — NetSuite, SAP, Workday',
         'Agentic AI & LLM Integration',
-        'Full Stack Developer',
-        'Solution Designer'
+        'Full Stack Developer'
     ];
     let roleIndex = 0;
     let charIndex = 0;
