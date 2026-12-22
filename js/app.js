@@ -158,6 +158,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
+    // ─── Hero Mouse-Tracking Glow ───────────────────────────
+    const heroSection = document.getElementById('hero');
+    const heroLight = document.getElementById('hero-light');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (heroSection && heroLight && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
+        heroSection.addEventListener('pointerenter', () => {
+            heroSection.classList.add('is-glowing');
+        });
+
+        heroSection.addEventListener('pointermove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+            const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+            heroSection.style.setProperty('--sx', xPct + '%');
+            heroSection.style.setProperty('--sy', yPct + '%');
+        });
+
+        heroSection.addEventListener('pointerleave', () => {
+            heroSection.classList.remove('is-glowing');
+        });
+    }
+
+
     // ─── Active Nav Link Highlight ──────────────────────────
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');

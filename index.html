@@ -86,31 +86,36 @@
 
 	<!-- Hero Section -->
 	<section id="hero" class="hero" aria-labelledby="hero-heading">
-		<div class="hero-grid-bg"></div>
+		<div class="hero__grid" aria-hidden="true">
+			<div class="hero__lines"></div>
+		</div>
+		<div class="hero__light" id="hero-light" aria-hidden="true"></div>
 		<div class="container">
-			<p class="hero-location">
+			<p class="eyebrow">
 				Thane, Maharashtra, India
+				<span class="eyebrow-dot"></span>
 			</p>
 
 			<h1 class="hero-name" id="hero-heading">Rohit<br>Verma</h1>
 
 			<p class="hero-role-line">
-				I connect APIs, ERPs and CRMs to AI, then run the result as a production system for Finance Transformation.
+				Full stack engineer building <strong>API integrations and automation systems</strong> that hold up in production.
 			</p>
 
-			<div class="hero-cta-row">
-				<a href="mailto:rohitverma.tech@gmail.com" class="btn btn-primary hero-pill-cta">
-					<span>Get in touch</span>
-					<i class="fa-solid fa-arrow-right"></i>
+			<div class="hero__actions">
+				<a href="#projects" class="cta">
+					<span class="cta__fill"></span>
+					<span class="cta__text">See the work</span>
+					<span class="cta__icon"><i class="fa-solid fa-arrow-right"></i></span>
 				</a>
-				<span class="hero-note-pill">Open to senior roles</span>
+				<a href="resume.html" class="ghost">
+					<span class="ghost__dot"></span>
+					Résumé PDF
+					<span class="ghost__badge">open to roles</span>
+				</a>
 			</div>
 
 			<div class="hero-links">
-				<a href="resume.html" class="hero-link-btn">
-					<span>Résumé</span>
-					<i class="fa-solid fa-arrow-down"></i>
-				</a>
 				<a href="https://github.com/rohitvermatech" target="_blank" rel="noopener" class="hero-link-btn">
 					<i class="fa-brands fa-github"></i>
 					<span>GitHub</span>
@@ -164,6 +169,7 @@
 					<img src="images/profile-pic.jpeg" alt="Portrait of Rohit Verma" width="400" height="500" loading="lazy">
 				</div>
 				<div class="about-text">
+					<p class="about-lede reveal">I connect business systems to AI and keep the result running unattended in production, not just working in a demo.</p>
 					<p class="reveal">I started as a chatbot developer intern in late 2017, writing conversational backends before LLMs made that mainstream. Since then I've worked through backend development, full stack engineering, enterprise consulting, and now finance process automation.</p>
 					<p class="reveal">Today I work two tracks in parallel. As a Finance Transformation Analyst at YouGov, I design and build automation that runs unattended against production financial data. As an independent developer, I plan, design, build and deploy full AI-powered SaaS products end to end, from database schema to CI/CD to a live client-facing app.</p>
 					<p class="reveal">I use AI as an engineering tool, not a novelty: Claude, OpenAI and Gemini APIs daily, both as the coding partner I use to move fast and as a production component inside the systems I ship. I know where an LLM makes a system better, and where it's just noise.</p>
@@ -454,63 +460,63 @@
 				<div class="toolbox-row">
 					<div class="toolbox-cat">Languages</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-brands fa-python"></i>Python</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-node-js"></i>Node.js</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-code"></i>TypeScript</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-php"></i>PHP</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-code"></i>SQL</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy">Python</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="" loading="lazy">PHP</span>
+						<span class="s-tool s-tool--text">SQL</span>
 					</div>
 				</div>
 				<div class="toolbox-row">
 					<div class="toolbox-cat">Frameworks</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-solid fa-bolt"></i>FastAPI</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-react"></i>React</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-square-full"></i>Next.js</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-layer-group"></i>SQLAlchemy</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-css3-alt"></i>Tailwind CSS</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="" loading="lazy">Next.js</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-plain.svg" alt="" loading="lazy">FastAPI</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</span>
+						<span class="s-tool s-tool--text">SQLAlchemy</span>
 					</div>
 				</div>
 				<div class="toolbox-row">
 					<div class="toolbox-cat">Databases</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-solid fa-database"></i>PostgreSQL</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-bolt"></i>Supabase</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-database"></i>SQLite</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-plain.svg" alt="" loading="lazy">SQLite</span>
+						<span class="s-tool s-tool--text">Supabase</span>
 					</div>
 				</div>
 				<div class="toolbox-row">
 					<div class="toolbox-cat">Cloud and DevOps</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-brands fa-docker"></i>Docker</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-linux"></i>Linux</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-server"></i>Nginx</span>
-						<span class="toolbox-pill"><i class="fa-brands fa-github"></i>GitHub Actions</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-cloud"></i>Vercel</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-gears"></i>PM2 / systemd</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="" loading="lazy">Linux</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="" loading="lazy">Nginx</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" loading="lazy">GitHub Actions</span>
+						<span class="s-tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="" loading="lazy">Vercel</span>
+						<span class="s-tool s-tool--text">PM2 / systemd</span>
 					</div>
 				</div>
 				<div class="toolbox-row">
 					<div class="toolbox-cat">AI and Automation</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-solid fa-robot"></i>Claude API</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-robot"></i>OpenAI</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-robot"></i>Gemini</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-diagram-project"></i>RAG Pipelines</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-sitemap"></i>Agentic Workflows</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-gears"></i>Power Automate</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-gears"></i>n8n</span>
+						<span class="s-tool s-tool--text">Claude API</span>
+						<span class="s-tool s-tool--text">OpenAI</span>
+						<span class="s-tool s-tool--text">Gemini</span>
+						<span class="s-tool s-tool--text">RAG pipelines</span>
+						<span class="s-tool s-tool--text">Agentic workflows</span>
+						<span class="s-tool s-tool--text">Power Automate</span>
+						<span class="s-tool s-tool--text">n8n</span>
 					</div>
 				</div>
 				<div class="toolbox-row">
 					<div class="toolbox-cat">ERP and Integrations</div>
 					<div class="toolbox-pills">
-						<span class="toolbox-pill"><i class="fa-solid fa-building"></i>SAP / SAP MM</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-building"></i>NetSuite</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-plug"></i>Workday API</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-plug"></i>MuleSoft</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-building"></i>Salesforce</span>
-						<span class="toolbox-pill"><i class="fa-solid fa-key"></i>OAuth 2.0 / X.509</span>
+						<span class="s-tool s-tool--text">SAP / SAP MM</span>
+						<span class="s-tool s-tool--text">NetSuite</span>
+						<span class="s-tool s-tool--text">Workday API</span>
+						<span class="s-tool s-tool--text">MuleSoft</span>
+						<span class="s-tool s-tool--text">Salesforce</span>
+						<span class="s-tool s-tool--text">OAuth 2.0 / X.509</span>
 					</div>
 				</div>
 			</div>
