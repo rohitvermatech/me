@@ -1,26 +1,9 @@
 /* ============================================================
    ROHIT VERMA: Portfolio Interactions
-   Typing · Tilt · Reveals · Counters
+   Nav · Reveals · Counters · Detail Drawers
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-
-    const isDesktop = window.innerWidth > 768;
-
-    // ─── Tech Marquee ───────────────────────────────────────
-    const marqueeTrack = document.getElementById('marquee-track');
-    if (marqueeTrack) {
-        const techStack = [
-            'Claude API', 'OpenAI', 'Gemini', 'NetSuite', 'SAP', 'Workday',
-            'MuleSoft', 'Salesforce', 'Power Automate', 'n8n', 'Python',
-            'TypeScript', 'React', 'Next.js', 'FastAPI', 'Supabase',
-            'RAG Pipelines', 'Agentic AI'
-        ];
-        const pillsHTML = techStack.map(name =>
-            `<span><i class="fa-solid fa-circle-check"></i>${name}</span>`
-        ).join('');
-        marqueeTrack.innerHTML = pillsHTML + pillsHTML;
-    }
 
     // ─── Scroll Progress Bar ────────────────────────────────
     const scrollProgress = document.querySelector('.scroll-progress');
@@ -43,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
         nav.classList.toggle('scrolled', window.scrollY > 50);
     }
 
-    // Combined scroll handler
     window.addEventListener('scroll', () => {
         updateScrollProgress();
         updateNav();
@@ -62,59 +44,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ─── Typing Effect ──────────────────────────────────────
-    const typedElement = document.getElementById('typed');
-    const roles = [
-        'Finance Transformation Analyst @ YouGov',
-        'AI Integration & Automation Engineer',
-        'Systems Integration: NetSuite, SAP, Workday',
-        'Agentic AI & LLM Integration',
-        'Full Stack Developer'
-    ];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function typeEffect() {
-        const current = roles[roleIndex];
-        let speed;
-
-        if (isDeleting) {
-            typedElement.textContent = current.substring(0, charIndex - 1);
-            charIndex--;
-            speed = 40;
-        } else {
-            typedElement.textContent = current.substring(0, charIndex + 1);
-            charIndex++;
-            speed = 90;
-        }
-
-        if (!isDeleting && charIndex === current.length) {
-            speed = 2200; // pause at end
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            speed = 400;
-        }
-
-        setTimeout(typeEffect, speed);
-    }
-
-    setTimeout(typeEffect, 700);
-
-
     // ─── Scroll Reveal (IntersectionObserver) ───────────────
     const revealElements = document.querySelectorAll('.reveal');
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                // Stagger siblings for a cascade effect
                 const parent = entry.target.parentElement;
                 const siblings = parent ? [...parent.querySelectorAll(':scope > .reveal')] : [];
                 const idx = siblings.indexOf(entry.target);
-                const delay = idx >= 0 ? idx * 100 : 0;
+                const delay = idx >= 0 ? idx * 80 : 0;
 
                 setTimeout(() => {
                     entry.target.classList.add('visible');
@@ -125,31 +64,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '0px 0px -40px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
 
 
     // ─── Counter Animation ──────────────────────────────────
-    const counters = document.querySelectorAll('.stat-number[data-target]');
+    const counters = document.querySelectorAll('.metric-number[data-target]');
 
     const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const el = entry.target;
                 const target = parseInt(el.dataset.target, 10);
-                let current = 0;
-                const duration = 1500; // ms
+                const duration = 1200;
                 const startTime = performance.now();
 
                 function updateCounter(now) {
                     const elapsed = now - startTime;
                     const progress = Math.min(elapsed / duration, 1);
-                    // Ease out
                     const eased = 1 - Math.pow(1 - progress, 3);
-                    current = Math.round(eased * target);
-                    el.textContent = current;
+                    el.textContent = Math.round(eased * target);
 
                     if (progress < 1) {
                         requestAnimationFrame(updateCounter);
@@ -167,51 +103,19 @@ document.addEventListener('DOMContentLoaded', () => {
     counters.forEach(c => counterObserver.observe(c));
 
 
-    // ─── 3D Tilt Cards ──────────────────────────────────────
-    if (isDesktop) {
-        const tiltCards = document.querySelectorAll('.tilt-card');
+    // ─── Detail Drawers (Experience & Systems) ──────────────
+    document.querySelectorAll('.details-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const drawer = document.getElementById(targetId);
+            if (!drawer) return;
 
-        tiltCards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (y - centerY) / 45;
-                const rotateY = (centerX - x) / 45;
-
-                card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-            });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-                card.style.transition = 'transform 0.5s ease';
-                setTimeout(() => { card.style.transition = ''; }, 500);
-            });
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            drawer.hidden = isOpen;
+            btn.classList.toggle('is-open', !isOpen);
         });
-    }
-
-
-    // ─── Magnetic Buttons ───────────────────────────────────
-    if (isDesktop) {
-        const magneticElements = document.querySelectorAll('.magnetic');
-
-        magneticElements.forEach(el => {
-            el.addEventListener('mousemove', (e) => {
-                const rect = el.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                el.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
-            });
-
-            el.addEventListener('mouseleave', () => {
-                el.style.transform = '';
-                el.style.transition = 'transform 0.4s ease';
-                setTimeout(() => { el.style.transition = ''; }, 400);
-            });
-        });
-    }
+    });
 
 
     // ─── Smooth Scroll ──────────────────────────────────────
@@ -267,34 +171,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     sections.forEach(section => sectionObserver.observe(section));
-
-
-    // ─── Easter Egg: Konami Code ────────────────────────────
-    const konamiCode = [
-        'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-        'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
-        'KeyB', 'KeyA'
-    ];
-    let konamiIndex = 0;
-
-    document.addEventListener('keydown', (e) => {
-        if (e.code === konamiCode[konamiIndex]) {
-            konamiIndex++;
-            if (konamiIndex === konamiCode.length) {
-                // Rainbow mode!
-                document.body.style.transition = 'filter 0.5s ease';
-                document.body.style.filter = 'hue-rotate(180deg) saturate(1.5)';
-                setTimeout(() => {
-                    document.body.style.filter = '';
-                    setTimeout(() => {
-                        document.body.style.transition = '';
-                    }, 500);
-                }, 3000);
-                konamiIndex = 0;
-            }
-        } else {
-            konamiIndex = 0;
-        }
-    });
 
 });
