@@ -77,6 +77,13 @@ a {
     transition: var(--transition);
 }
 
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
 img {
     max-width: 100%;
     display: block;
@@ -106,6 +113,27 @@ img {
 ::selection {
     background: var(--accent);
     color: var(--ink);
+}
+
+/* === Skip Link === */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-2);
+    z-index: 10000;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    transition: top 0.18s ease;
+}
+
+.skip-link:focus {
+    top: var(--space-2);
 }
 
 /* === Scroll Progress === */
@@ -936,6 +964,23 @@ img {
 .reveal.visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* ============================================================

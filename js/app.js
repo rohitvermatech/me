@@ -73,11 +73,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // ─── Counter Animation ──────────────────────────────────
     const counters = document.querySelectorAll('.metric-number[data-target]');
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const el = entry.target;
                 const target = parseInt(el.dataset.target, 10);
+
+                if (prefersReducedMotion) {
+                    el.textContent = target;
+                    counterObserver.unobserve(el);
+                    return;
+                }
+
                 const duration = 1200;
                 const startTime = performance.now();
 
