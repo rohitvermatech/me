@@ -28,7 +28,7 @@ AI integration and automation engineer with **6+ years** of full-time experience
 
 
 ### Finance Transformation Analyst
-*YouGov | May 2025 – Present | India (Hybrid)*
+*YouGov | May 2025 to Present | India (Hybrid)*
 
 - **P2P Supplier Invoice Automation.** Architected an end-to-end Procure-to-Pay automation processing **316 invoices/month** and saving **about 31 hours monthly**, applying 9 validation checks per invoice pre-posting, including a bank-detail check that blocks mismatches.
 - Evaluated RPA against API integration and deliberately chose a **custom OAuth 2.0 API connector** over UI automation, trading browser fragility for a stable, versioned integration after DOM-selector failures had destabilized an earlier bot.
@@ -44,7 +44,7 @@ AI integration and automation engineer with **6+ years** of full-time experience
 - Authored the governing SOPs, end-user training material, an X.509 setup guide and API behavior notes, so it is documented for whoever picks it up next.
 
 ### Associate Consultant
-*CLA Global Indus Value Consulting (formerly Mazars India LLP) | June 2022 – May 2025 | Mumbai, India*
+*CLA Global Indus Value Consulting (formerly Mazars India LLP) | June 2022 to May 2025 | Mumbai, India*
 
 - **Vendor Grievance Bot, Hindustan Zinc (Vedanta Group).** Built a bot on **SAP MM** for live PO, invoice and payment status, routing vendor queries to process owners and tracking escalations against service metrics.
 - **Proposed** a **SAP-to-Teams** bot as an alternative to the custom mobile app the same client had requested, since users already worked in **Microsoft Teams** daily. Prototyped it, then built and deployed the approved solution.
@@ -53,20 +53,20 @@ AI integration and automation engineer with **6+ years** of full-time experience
 - Developed **SAP API** connectivity proof of concepts to validate feasibility ahead of rollout, and handled deployment for each chatbot delivered.
 
 ### Freelance Developer
-*ChimpzLab | September 2021 – May 2022 | Remote*
+*ChimpzLab | September 2021 to May 2022 | Remote*
 
 - Continued with ChimpzLab on a freelance basis after my full-time role ended there, building client projects the company sourced.
 - **Multi-Vendor Sales Chatbots.** Extended the ChimpzLab framework into vendor deployments across **WhatsApp**, **Messenger** and **Telegram**, adding the **WATI API** over **Google Dialogflow**, with **PyTorch** and **NLTK**.
 - **LinkedIn Outreach Automation.** Automated top-of-funnel business development for a digital marketing agency with a **Power Automate Desktop** bot sending personalized **LinkedIn** requests to CTO and CFO prospects.
 
 ### Full Stack Engineer
-*ChimpzLab | July 2019 – August 2021 | Mumbai, India*
+*ChimpzLab | July 2019 to August 2021 | Mumbai, India*
 
 - Shipped a live Twitter Wall monitoring app for **NASSCOM** (**Node.js**, **Twitter API**) and a public **COVID-19 tracking API** serving real-time regional case data.
 - **Designed** a reusable **Node.js** chatbot framework serving **WhatsApp**, **Messenger** and **Telegram** from one codebase, with **Google Dialogflow** intent detection and real-time lead capture to sales.
 
 ### Backend Developer (Intern), ChimpzLab and Chatbot Developer (Intern), Index Solutions
-*November 2017 – June 2019 | Mumbai, India*
+*November 2017 to June 2019 | Mumbai, India*
 
 - Developed **Python** and **PHP** Facebook Messenger chatbots using **Wit.ai** for NLP, plus **MySQL**-backed email automation, before moving into a full-time engineering role.
 

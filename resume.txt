@@ -43,7 +43,7 @@ DevOps & Platforms: AWS EC2, Docker, CI/CD, GitHub Actions, Vercel, Git, Linux, 
 PROFESSIONAL EXPERIENCE
 
 Finance Transformation Analyst
-YouGov | May 2025 – Present | India (Hybrid)
+YouGov | May 2025 to Present | India (Hybrid)
 
 - P2P Supplier Invoice Automation. Architected an end-to-end Procure-to-Pay automation
   processing 316 invoices/month and saving about 31 hours monthly, applying 9 validation checks
@@ -80,7 +80,7 @@ YouGov | May 2025 – Present | India (Hybrid)
   notes, so it is documented for whoever picks it up next.
 
 Associate Consultant
-CLA Global Indus Value Consulting (formerly Mazars India LLP) | June 2022 – May 2025 | Mumbai, India
+CLA Global Indus Value Consulting (formerly Mazars India LLP) | June 2022 to May 2025 | Mumbai, India
 
 - Vendor Grievance Bot, Hindustan Zinc (Vedanta Group). Built a bot on SAP MM for live PO,
   invoice and payment status, routing vendor queries to process owners and tracking escalations
@@ -96,7 +96,7 @@ CLA Global Indus Value Consulting (formerly Mazars India LLP) | June 2022 – Ma
   handled deployment for each chatbot delivered.
 
 Freelance Developer
-ChimpzLab | September 2021 – May 2022 | Remote
+ChimpzLab | September 2021 to May 2022 | Remote
 
 - Continued with ChimpzLab on a freelance basis after my full-time role ended there, building
   client projects the company sourced.
@@ -108,7 +108,7 @@ ChimpzLab | September 2021 – May 2022 | Remote
   CTO and CFO prospects.
 
 Full Stack Engineer
-ChimpzLab | July 2019 – August 2021 | Mumbai, India
+ChimpzLab | July 2019 to August 2021 | Mumbai, India
 
 - Shipped a live Twitter Wall monitoring app for NASSCOM (Node.js, Twitter API) and a public
   COVID-19 tracking API serving real-time regional case data.
@@ -116,7 +116,7 @@ ChimpzLab | July 2019 – August 2021 | Mumbai, India
   one codebase, with Google Dialogflow intent detection and real-time lead capture to sales.
 
 Backend Developer (Intern), ChimpzLab and Chatbot Developer (Intern), Index Solutions
-November 2017 – June 2019 | Mumbai, India
+November 2017 to June 2019 | Mumbai, India
 
 - Developed Python and PHP Facebook Messenger chatbots using Wit.ai for NLP, plus MySQL-backed
   email automation, before moving into a full-time engineering role.
