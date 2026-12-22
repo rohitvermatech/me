@@ -231,32 +231,6 @@ img {
     color: var(--ink);
 }
 
-.nav-resume-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--accent);
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border);
-    box-shadow: var(--shadow-flat-sm);
-    transition: var(--transition);
-    white-space: nowrap;
-}
-
-.nav-resume-btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 0 var(--border);
-}
-
-.nav-resume-btn i {
-    font-size: 0.72rem;
-}
-
 .nav-toggle {
     display: none;
     flex-direction: column;
@@ -1256,14 +1230,6 @@ img {
 
     .nav-menu.open {
         right: 0;
-    }
-
-    .nav-resume-btn span {
-        display: none;
-    }
-
-    .nav-resume-btn {
-        padding: 9px 12px;
     }
 
     .nav-toggle {
