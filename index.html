@@ -123,52 +123,117 @@
 			<p class="kicker">// selected systems</p>
 			<h2>Things I've designed, built and shipped</h2>
 
-			<div class="cards">
-				<article class="card feature">
-					<p class="card-tag">YouGov · production</p>
-					<h3>Procure-to-pay invoice automation</h3>
-					<div class="mini-flow" aria-label="Flow"><span>PDF invoice</span><span>AI Builder</span><span>9 checks</span><span>NetSuite API</span><span>Audit log</span></div>
-					<p>316 supplier invoices a month with no manual handling. A bank-detail check blocks mismatches, and invoices with a missing PO park in a review form and resume once fixed.</p>
-					<p class="tags">Power Automate · AI Builder · NetSuite · OAuth 2.0</p>
-				</article>
+			<!-- Featured -->
+			<article class="card feature featured-build">
+				<p class="card-tag">★ Featured · YouGov · in production</p>
+				<h3>Procure-to-pay invoice automation, with a custom NetSuite connector</h3>
+				<div class="mini-flow" aria-label="Flow"><span>PDF invoice</span><span>AI Builder extract</span><span>9 checks</span><span>Custom connector</span><span>NetSuite vendor bill</span><span>Audit log</span></div>
+				<div class="feature-grid">
+					<div>
+						<h4>The call I made</h4>
+						<p>The brief was an RPA bot. An earlier browser bot had kept breaking on UI changes, so I proposed a versioned API integration instead. That approach was adopted.</p>
+					</div>
+					<div>
+						<h4>The connector</h4>
+						<p>There was no ready-made way to connect Power Automate to NetSuite, so I built one. On NetSuite: SuiteCloud REST, an OAuth 2.0 Authorization Code integration and a least-privilege service role. In Power Automate: 9 operations covering PO search, vendor, bank, payment-term and project lookups, PDF upload, and vendor bill create and verify.</p>
+					</div>
+					<div>
+						<h4>The controls</h4>
+						<p>9 checks run in sequence, including vendor and subsidiary matching both ways. Bank details are checked against the vendor record in NetSuite, and any mismatch is blocked. Invoices with a missing PO wait in a review form and resume once fixed.</p>
+					</div>
+				</div>
+				<div class="feature-stats"><span><b>316</b> invoices a month</span><span><b>~31h</b> saved monthly</span><span><b>9</b> API operations</span><span><b>1</b> bank-detail fraud check</span></div>
+				<p class="tags">Power Automate · Custom Connector · AI Builder · NetSuite SuiteCloud REST · OAuth 2.0</p>
+			</article>
 
+			<!-- Enterprise -->
+			<h3 class="group-title"><span>01</span> Enterprise integration</h3>
+			<div class="cards">
+				<article class="card">
+					<p class="card-tag">YouGov · finance</p>
+					<h4>GL reconciliation bot</h4>
+					<div class="mini-flow"><span>Email file</span><span>Validate</span><span>Match in NetSuite</span><span>Email result</span></div>
+					<p>Replaced manual reconciliation done one subsidiary at a time, clearing a backlog that had to be fixed before the SAP migration. Handles partial matches, reversals, intercompany and revaluations.</p>
+					<p class="tags">Power Automate Desktop · Excel VBA · NetSuite</p>
+				</article>
+				<article class="card">
+					<p class="card-tag">YouGov · security</p>
+					<h4>Workday integration auth upgrade</h4>
+					<div class="mini-flow"><span>Basic auth</span><span>X.509 cert</span><span>PKCS12 keystore</span><span>Secure Properties</span></div>
+					<p>Moved the MuleSoft Workday connector from basic auth to certificate auth, with no credentials left in plain config. I also wrote the setup guide and SOPs for handover.</p>
+					<p class="tags">MuleSoft · Anypoint Studio · Workday SOAP</p>
+				</article>
+			</div>
+
+			<!-- Conversational -->
+			<h3 class="group-title"><span>02</span> Conversational AI &amp; chatbots</h3>
+			<div class="cards">
+				<article class="card">
+					<p class="card-tag">CLA Global · Hindustan Zinc</p>
+					<h4>SAP vendor support bot in Teams</h4>
+					<div class="mini-flow"><span>Teams</span><span>Bot</span><span>SAP MM</span><span>PO · invoice · payment</span><span>L1→L3</span></div>
+					<p>30 to 50 vendors check live PO, invoice and payment status in SAP themselves. Grievances become tracked tickets that escalate L1 to L3, then hand off to a named agent. I pitched Teams over the requested mobile app: no install, faster to ship.</p>
+					<p class="tags">SAP MM · Microsoft Teams · Bot framework</p>
+				</article>
+				<article class="card">
+					<p class="card-tag">CLA Global · ICICI Prudential</p>
+					<h4>Enterprise chatbot on IBM Watson</h4>
+					<div class="mini-flow"><span>IBM Watson</span><span>SAP API PoC</span><span>Deploy</span></div>
+					<p>One of several developers on the build. I owned the SAP API connectivity proofs of concept that showed SAP could reliably feed the bot before rollout, and handled deployment.</p>
+					<p class="tags">IBM Watson Assistant · SAP APIs</p>
+				</article>
+				<article class="card">
+					<p class="card-tag">ChimpzLab · framework</p>
+					<h4>One codebase, three messaging platforms</h4>
+					<div class="mini-flow"><span>WhatsApp</span><span>Messenger</span><span>Telegram</span><span>Dialogflow</span><span>Lead to sales</span></div>
+					<p>A reusable Node.js chatbot framework. Dialogflow handles intent detection, and leads reach the sales team in real time.</p>
+					<p class="tags">Node.js · Dialogflow · WhatsApp Business API</p>
+				</article>
+				<article class="card">
+					<p class="card-tag">Client websites</p>
+					<h4>Website chatbots on Dialogflow</h4>
+					<div class="mini-flow"><span>Website</span><span>Dialogflow NLP</span><span>Answers + leads</span></div>
+					<p>Several chatbots for client websites, plus 5+ chatbot interfaces delivered across client projects at CLA Global. This is where I first worked with NLP, long before LLMs.</p>
+					<p class="tags">Google Dialogflow · Wit.ai · Webhooks</p>
+				</article>
+			</div>
+
+			<!-- Products -->
+			<h3 class="group-title"><span>03</span> AI products I built solo</h3>
+			<div class="cards cards-3">
 				<article class="card">
 					<p class="card-tag">AI pipeline</p>
-					<h3>Ads intelligence platform</h3>
-					<div class="mini-flow"><span>Google + Meta APIs</span><span>cron 8 AM</span><span>Supabase</span><span>Claude</span><span>Dashboard</span></div>
-					<p>Merges both ad platforms into one model and has Claude grade every campaign, ad set and ad, with rewritten copy for the weak ones. If Claude fails, the data is still saved.</p>
-					<p class="tags">Next.js · TypeScript · Supabase · Claude API</p>
+					<h4>Ads intelligence platform</h4>
+					<div class="mini-flow"><span>Google + Meta</span><span>Supabase</span><span>Claude</span><span>Dashboard</span></div>
+					<p>Claude grades every campaign, ad set and ad, and rewrites the weak copy. If Claude fails, the data is still saved.</p>
+					<p class="tags">Next.js · Supabase · Claude API</p>
 				</article>
-
 				<article class="card">
 					<p class="card-tag">Multi-tenant SaaS</p>
-					<h3>Social media report portal</h3>
-					<div class="mini-flow"><span>Raw exports</span><span>Parser</span><span>One schema</span><span>Dashboards</span><span>AI chat</span></div>
-					<p>Facebook, LinkedIn, X and Instagram exports become client dashboards, PDF and Excel reports, and an assistant that answers from the client's own numbers.</p>
-					<p class="tags">FastAPI · React · SQLAlchemy · ReportLab</p>
+					<h4>Social media report portal</h4>
+					<div class="mini-flow"><span>4 platforms</span><span>One schema</span><span>AI chat</span></div>
+					<p>Raw exports become client dashboards, PDF and Excel reports, and an assistant that answers from the client's own numbers.</p>
+					<p class="tags">FastAPI · React · ReportLab</p>
 				</article>
-
 				<article class="card">
 					<p class="card-tag">Reporting</p>
-					<h3>SEO report portal</h3>
-					<div class="mini-flow"><span>SE Ranking</span><span>pandas</span><span>Charts</span><span>PDF + Excel</span><span>Claude</span></div>
-					<p>Monthly SEO reports built automatically from raw exports, with a Claude assistant that keeps chat history for each report.</p>
-					<p class="tags">FastAPI · React · BeautifulSoup · pandas</p>
+					<h4>SEO report portal</h4>
+					<div class="mini-flow"><span>SE Ranking</span><span>pandas</span><span>Claude</span></div>
+					<p>Monthly SEO reports generated from raw exports, with a Claude assistant that keeps chat history for each report.</p>
+					<p class="tags">FastAPI · React · pandas</p>
 				</article>
-
 				<article class="card">
 					<p class="card-tag">Access control</p>
-					<h3>Real estate CRM</h3>
-					<div class="mini-flow"><span>React</span><span>Supabase Auth</span><span>RLS policies</span><span>Masked data</span></div>
-					<p>Access rules live in the database: agents only see their own clients, and contact details stay masked unless they own the record.</p>
-					<p class="tags">React · Supabase · PostgreSQL · Vercel</p>
+					<h4>Real estate CRM</h4>
+					<div class="mini-flow"><span>Supabase Auth</span><span>RLS</span><span>Masked data</span></div>
+					<p>Access rules live in the database. Agents see only their own clients, and contact details are masked unless they own the record.</p>
+					<p class="tags">React · Supabase · PostgreSQL</p>
 				</article>
-
 				<article class="card">
 					<p class="card-tag">Agentic workflow</p>
-					<h3>n8n content automation</h3>
-					<div class="mini-flow"><span>Document</span><span>LLM</span><span>LLM</span><span>Email</span></div>
-					<p>A source document goes in, a drafted blog post comes out by email. Several LLM calls, no manual step in between.</p>
+					<h4>n8n content automation</h4>
+					<div class="mini-flow"><span>Document</span><span>LLM chain</span><span>Email</span></div>
+					<p>A source document goes in, and a drafted blog post comes back by email. Several LLM calls, no manual step in between.</p>
 					<p class="tags">n8n · LLM APIs · Webhooks</p>
 				</article>
 			</div>
